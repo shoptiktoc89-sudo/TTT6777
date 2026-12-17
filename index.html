@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voz do Grêmio – José Enoque de Barros</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--noite:#071a3d;--azul:#1250c4;--ceu:#5fd4ff;--sol:#ffd43b;--papel:#f7faff;--tinta:#0b2148;--linha:#d5e2f7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#fff;font:600 16px/1.5 Nunito,system-ui,sans-serif;background:radial-gradient(90% 55% at 10% 0,#1d6be0aa,transparent),radial-gradient(80% 50% at 100% 100%,#6b3fd488,transparent),var(--noite);background-attachment:fixed;overflow-x:hidden}
+/* textura: pontilhado + granulado */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
+body::before{background:radial-gradient(#ffffff26 1px,transparent 1.5px) 0 0/22px 22px}
+body::after{opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.w{position:relative;z-index:1;max-width:560px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));text-align:center}
+h1,h2,.num{font-family:'Bricolage Grotesque',Nunito,sans-serif;line-height:1.1}
+h1{font-size:clamp(44px,13vw,64px);margin:10px 0 8px;letter-spacing:-.02em}h2{font-size:25px;margin:8px 0 14px}
+.papel{background:var(--papel);color:var(--tinta);border-radius:28px;padding:24px 18px;margin-top:18px;box-shadow:0 24px 50px #0007,inset 0 0 0 1px #fff}
+.in{animation:in .55s cubic-bezier(.2,.9,.3,1.2) both}@keyframes in{from{opacity:0;transform:translateX(var(--de,0)) translateY(18px) scale(.96)}}
+.onda{display:flex;gap:6px;justify-content:center;align-items:center;height:84px}
+.onda i{width:9px;height:100%;border-radius:9px;background:linear-gradient(var(--sol),var(--ceu));animation:onda 1.1s ease-in-out infinite alternate}
+@keyframes onda{from{transform:scaleY(.18)}}
+button,input,textarea{font:inherit;border-radius:15px}
+button{border:0;padding:13px 18px;cursor:pointer;font-weight:800;background:#e3edff;color:var(--tinta);box-shadow:0 4px 0 #b4c8ec;transition:transform .15s,box-shadow .15s,background .2s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b4c8ec}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.pri{background:linear-gradient(100deg,var(--sol) 40%,#fff3b0 50%,var(--sol) 60%) 0 0/250% 100%;box-shadow:0 5px 0 #c99500;animation:brilho 3s linear infinite}
+@keyframes brilho{to{background-position:-250% 0}}
+.g{width:100%;margin-top:14px;padding:16px;font-size:18px}
+.fino{background:#ffffff1c;color:#fff;box-shadow:inset 0 0 0 1px #ffffff55}
+input[type=password],input[type=text],textarea{width:100%;padding:14px;border:2px solid var(--linha);background:#fff;color:var(--tinta)}
+.topo{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.seg{display:flex;gap:3px;margin-top:8px}.seg i{flex:1;height:7px;border-radius:9px;background:#ffffff30;transition:.3s}
+.seg i.ok{background:var(--ceu)}.seg i.at{background:var(--sol);box-shadow:0 0 12px var(--sol)}
+.area{color:var(--azul);font-size:14px;font-weight:800}
+.face{font-size:66px;line-height:1.2;display:inline-block}.pula{animation:pula .45s}
+@keyframes pula{40%{transform:scale(1.35) rotate(-10deg)}70%{transform:scale(.92) rotate(5deg)}}
+.leg{display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-top:8px}
+.val{min-height:26px;font-weight:800;margin-top:12px}
+.num-g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.num-g button{padding:13px 0}
+button.on{background:var(--azul);color:#fff;box-shadow:0 4px 0 #0a2f78;transform:translateY(-3px) scale(1.06)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:22px 0 6px;background:linear-gradient(90deg,#ff5d5d,#ffd43b,#35d07f)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:#fff;border:8px solid var(--azul);box-shadow:0 4px 12px #0006}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:8px solid var(--azul)}
+.est{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.est button{background:none;box-shadow:none;padding:4px 0;font-size:38px;line-height:1;color:#cbd8ee}
+.est button.f{color:#ffb800;text-shadow:0 3px 8px #ffb80066;transform:scale(1.12)}
+.bat{display:flex;gap:4px;padding:6px;border:4px solid var(--tinta);border-radius:16px;position:relative;margin-right:10px}
+.bat::after{content:"";position:absolute;right:-12px;top:28%;height:44%;width:8px;background:var(--tinta);border-radius:0 5px 5px 0}
+.bat button{flex:1;height:72px;padding:0;border-radius:7px;box-shadow:none}.bat button.f{background:hsl(var(--h) 75% 48%)}
+.op button{display:flex;justify-content:space-between;width:100%;margin-top:10px;text-align:left}
+.zero{margin-top:12px;font-size:14px;padding:8px 14px}
+.nav{display:flex;gap:10px;margin-top:20px}.nav button{flex:1}
+.card{background:var(--papel);color:var(--tinta);border-radius:18px;padding:15px;margin-top:12px;text-align:left}
+.card b{float:right;margin-left:10px;font-size:20px;color:var(--azul)}
+.bar{height:11px;background:var(--linha);border-radius:9px;overflow:hidden;margin-top:10px;clear:both}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--azul),var(--ceu));animation:enche 1s ease-out both}@keyframes enche{from{width:0}}
+.anel{width:150px;height:150px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(var(--sol) var(--p),#ffffff25 0)}
+.anel span{width:118px;height:118px;border-radius:50%;background:var(--noite);display:grid;place-content:center;font-size:38px}
+.c{position:fixed;z-index:9;top:-20px;width:9px;height:15px;animation:cai 2.6s ease-in forwards}@keyframes cai{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main class="w" id="app"></main>
+<script>
+const SB=supabase.createClient('https://yanvnysyyviqnydzackh.supabase.co','sb_publishable_fX1VzGeIlD_2iJaVd1n_fQ_j9k5dqaG');
+const Q=['Como você avalia a atuação do Grêmio neste ano?','O Grêmio representa bem os interesses dos alunos?','Você conhece as propostas e projetos do Grêmio?','O Grêmio comunica bem suas ações e avisos?','É fácil levar uma ideia ou reclamação ao Grêmio?','As sugestões dos alunos são levadas a sério?','Como você avalia os eventos organizados pelo Grêmio?','Os esportes e jogos são bem incentivados?','As atividades culturais têm espaço na escola?','O Grêmio ajuda a promover respeito e inclusão?','O Grêmio dialoga bem com a direção e os professores?','O que foi prometido está sendo cumprido?','Você se sente acolhido(a) na escola?','Como estão a limpeza e a conservação dos espaços?','Que nota você dá para a sua experiência na escola?'];
+/* formato de cada pergunta: n=números, s=régua, e=estrelas, b=bateria, o=opções (todas gravam de 0 a 10) */
+const TIPO=['e','n','o','s','o','b','e','b','s','n','s','o','b','s','e'];
+const AREA=['Atuação','Representação','Propostas','Comunicação','Participação','Participação','Eventos','Esportes','Cultura','Convivência','Diálogo','Compromissos','Acolhimento','Espaços','Experiência geral'];
+const OPC=[['De jeito nenhum',0],['Pouco',3],['Mais ou menos',5],['Bastante',8],['Totalmente',10]];
+const F=['😡','😠','😟','😕','😐','🙂','😊','😄','🤩','🥳','🏆'];
+const app=document.getElementById('app'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let i=0,R=[],turma='',obs='',senha='',D;
+const tela=(h,de='0px')=>{app.innerHTML=`<div class="in" style="--de:${de}">${h}</div>`;scrollTo(0,0)};
+let dev;try{dev=localStorage.gdev||(localStorage.gdev=crypto.randomUUID())}catch(e){dev=crypto.randomUUID()}
+const onda=()=>`<div class="onda" aria-hidden="true">${[...Array(13)].map((_,n)=>`<i style="animation-delay:-${(n*.37%1.1).toFixed(2)}s"></i>`).join('')}</div>`;
+
+async function inicio(){
+  i=0;R=[];
+  tela(onda()+'<p>Carregando…</p>');
+  const{data,error}=await SB.rpc('estado');
+  if(error||!data)return tela('<div class="face">📡</div><h2>Sem conexão com o banco</h2><p>Verifique a internet e tente de novo.</p><button class="pri g" onclick="inicio()">Tentar de novo</button>');
+  tela(`${onda()}<h1>Voz do Grêmio</h1><p>Escola José Enoque de Barros</p>
+  <div class="papel"><h2>Sua opinião muda a escola</h2><p>15 perguntas rápidas. Não pedimos seu nome!</p>
+  ${data.aberta?`<input type="text" id="t" maxlength="30" placeholder="Sua turma (opcional)" value="${esc(turma)}"><button class="pri g" onclick="turma=t.value;q()">Começar 🚀</button>`:'<p>🔒 A pesquisa está encerrada.</p>'}</div>
+  <p><button class="fino" onclick="login()">🔒 Painel</button></p>`);
+}
+function campo(){
+  const t=TIPO[i],v=R[i],lista=n=>[...Array(n)].map((_,k)=>k);
+  const zero='<button class="zero" data-v="0" onclick="marcar(0)">Nota zero</button>';
+  if(t==='n')return`<div class="num-g">${lista(11).map(n=>`<button data-v="${n}" onclick="marcar(${n})">${n}</button>`).join('')}</div>`;
+  if(t==='s')return`<input type="range" min="0" max="10" value="${v??5}" aria-label="Nota de 0 a 10" oninput="marcar(+this.value)" onclick="marcar(+this.value)"><div class="leg"><span>Péssimo</span><span>Arraste ou toque</span><span>Excelente</span></div>`;
+  if(t==='e')return`<div class="est">${lista(10).map(n=>`<button data-f="${n+1}" aria-label="Nota ${n+1}" onclick="marcar(${n+1})">★</button>`).join('')}</div>${zero}`;
+  if(t==='b')return`<div class="bat">${lista(10).map(n=>`<button data-f="${n+1}" style="--h:${n*14}" aria-label="Nota ${n+1}" onclick="marcar(${n+1})"></button>`).join('')}</div><div class="leg"><span>Vazia</span><span>Cheia</span></div>${zero}`;
+  return`<div class="op">${OPC.map(([txt,n])=>`<button data-v="${n}" onclick="marcar(${n})"><span>${txt}</span><span>${F[n]}</span></button>`).join('')}</div>`;
+}
+function marcar(n,anima=true){
+  R[i]=n;
+  app.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v===n));
+  app.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('f',+b.dataset.f<=n));
+  const f=document.getElementById('face');
+  f.textContent=F[n];
+  if(anima){f.classList.remove('pula');void f.offsetWidth;f.classList.add('pula')}
+  document.getElementById('val').textContent=`Sua nota: ${n} de 10`;
+  document.getElementById('prox').disabled=false;
+}
+function q(de='60px'){
+  tela(`<div class="topo"><span>Pergunta ${i+1} de 15</span><span>${Math.round(i/15*100)}% concluído</span></div>
+  <div class="seg">${Q.map((_,n)=>`<i class="${n<i?'ok':n===i?'at':''}"></i>`).join('')}</div>
+  <div class="papel"><div class="area">${AREA[i]}</div><h2>${Q[i]}</h2><div class="face" id="face">🤔</div><div style="margin-top:12px">${campo()}</div><div class="val" id="val" aria-live="polite">Escolha sua resposta</div></div>
+  <div class="nav"><button class="fino" onclick="i?(i--,q('-60px')):inicio()">Voltar</button><button class="pri" id="prox" disabled onclick="++i<15?q():fim()">${i<14?'Próxima':'Concluir'}</button></div>`,de);
+  if(R[i]!=null)marcar(R[i],false);
+}
+function fim(){
+  tela(`<div class="papel"><div class="face pula">💬</div><h2>Quer deixar uma ideia para o Grêmio?</h2><textarea rows="5" maxlength="500" placeholder="Opcional. Não escreva seu nome." oninput="obs=this.value">${esc(obs)}</textarea><button class="pri g" onclick="enviar(this)">Enviar respostas ✅</button></div><p><button class="fino" onclick="i=14;q('-60px')">Voltar</button></p>`,'60px');
+}
+async function enviar(b){
+  b.disabled=true;b.textContent='Enviando…';
+  const{error}=await SB.rpc('enviar',{p_device:dev,p_turma:turma,p_notas:R,p_comentario:obs});
+  if(error){b.disabled=false;b.textContent='Enviar respostas ✅';return alert(error.message)}
+  obs='';tela(`<div class="papel"><div class="face pula" style="font-size:96px">🎉</div><h1>Obrigado!</h1><p>Sua voz ajuda a melhorar a nossa escola.</p></div>${onda()}`);
+  for(let k=0;k<120;k++){const c=document.createElement('i');c.className='c';c.style.cssText=`left:${Math.random()*100}vw;--x:${Math.random()*160-80}px;background:${['#5fd4ff','#fff','#ffd43b','#ff6fa8'][k%4]};animation-delay:${Math.random()*1.2}s`;document.body.append(c);setTimeout(()=>c.remove(),4000)}
+}
+function login(){
+  tela('<div class="papel"><div class="face">🔐</div><h2>Painel do Grêmio</h2><input id="s" type="password" placeholder="Senha" onkeydown="if(event.key===\'Enter\'){senha=this.value;painel()}"><button class="pri g" onclick="senha=s.value;painel()">Entrar</button></div><p><button class="fino" onclick="inicio()">Voltar</button></p>');
+}
+async function painel(acao='ver'){
+  const{data,error}=await SB.rpc('admin',{p_senha:senha,p_acao:acao});
+  if(error)return alert(error.message);
+  D=data.respostas;
+  const M=Q.map((_,n)=>D.length?D.reduce((a,r)=>a+r.notas[n],0)/D.length:0),geral=M.reduce((a,m)=>a+m,0)/15;
+  tela(`<h2>${D.length} respostas · pesquisa ${data.aberta?'aberta':'encerrada'}</h2>
+  <div class="anel" style="--p:${geral*10}%"><span class="num">${geral.toFixed(1)}</span></div><p>Média geral</p>
+  <button onclick="painel('alternar')">${data.aberta?'Encerrar':'Reabrir'}</button> <button class="pri" onclick="csv()">Baixar CSV</button> <button onclick="confirm('Apagar todas as respostas?')&&painel('zerar')">Zerar</button>
+  ${Q.map((p,n)=>`<div class="card"><b>${M[n].toFixed(1)}</b>${n+1}. ${p}<div class="bar"><i style="width:${M[n]*10}%"></i></div></div>`).join('')}
+  <h2 style="margin-top:28px">Ideias dos alunos</h2>${D.filter(r=>r.comentario).map(r=>`<div class="card">${esc(r.comentario)}</div>`).join('')||'<p>Nenhuma ainda.</p>'}
+  <button class="fino g" onclick="inicio()">Sair</button>`);
+}
+function csv(){
+  const cel=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return`"${v.replace(/"/g,'""')}"`};
+  const linhas=[['Turma',...Q,'Comentário'],...D.map(r=>[r.turma,...r.notas,r.comentario])].map(l=>l.map(cel).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+linhas],{type:'text/csv'}));a.download='gremio.csv';a.click();
+}
+inicio();
+</script></body></html>
